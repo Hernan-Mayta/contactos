@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Lista de Contactos</h1>
+
+<a href="/create" class="btn btn-success mb-3">Nuevo contacto</a>
+
+<table class="table">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Correo</th>
+            <th>Celular</th>
+            <th></th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in contactos %}
+        <tr>
+            <td>{{ item.id }}</td>
+            <td>{{ item.nombre }}</td>
+            <td>{{ item.correo }}</td>
+            <td>{{ item.celular }}</td>
+            <td>
+                <a href="/edit/{{ item.id }}" class="btn btn-warning">Editar</a>
+            </td>
+            <td>
+                <a href="/delete/{{ item.id }}" class="btn btn-danger"
+                   onclick="return confirm('¿Seguro?')">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Nuevo Contacto</h2>
+
+<form action="/save" method="post">
+
+    <div class="mb-3">
+        <label class="form-label">Nombre</label>
+        <input type="text" name="nombre" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Correo</label>
+        <input type="email" name="correo" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Celular</label>
+        <input type="text" name="celular" class="form-control" required>
+    </div>
+
+    <button class="btn btn-primary">Guardar</button>
+
+</form>
+
+{% endblock %}
